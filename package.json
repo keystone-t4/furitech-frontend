@@ -9,10 +9,11 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "setup:env": "node scripts/init-env.js",
+    "prepare": "git config core.hooksPath .git-hooks",
     "lint": "eslint .",
-    "format": "prettier . --write",
-    "lint:fix": "eslint . --fix",
-    "prepare": "git config core.hooksPath .git-hooks || echo Not in git repo"
+    "lint:fix": "eslint --fix .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@headlessui/vue": "^1.7.23",

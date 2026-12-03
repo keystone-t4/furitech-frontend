@@ -2,15 +2,18 @@
 import { useStrapi } from '~/composable/useStrapi'
 import type { FooterType } from '#shared/types/strapi-types'
 import { useLocaleContent } from '~/composable/useContent'
+import { assertRequiredContent } from '~/utils/assert-content'
 
 const strapi = useStrapi()
 const content = useLocaleContent()
 const { locale } = useI18n()
 
-const { data: footer } = await useAsyncData<FooterType>(
+const { data: footer, error: footerError } = await useAsyncData<FooterType>(
   () => `footer-${locale.value}`,
   async () => (import.meta.server ? await strapi.getFooter(locale.value) : content.value.footer),
 )
+
+assertRequiredContent(footer, footerError, 'footer')
 </script>
 
 <template>

@@ -3,6 +3,7 @@ import { useStrapi } from '~/composable/useStrapi'
 import { useLocaleContent } from '~/composable/useContent'
 import type { HomePageType } from '#shared/types/strapi-types'
 import { useSeo } from '~/composable/useStrapiSeo'
+import { assertRequiredContent } from '~/utils/assert-content'
 
 const strapi = useStrapi()
 const localeContent = useLocaleContent()
@@ -10,11 +11,13 @@ const { locale } = useI18n()
 
 const content = computed(() => localeContent.value)
 
-const { data: home_page } = await useAsyncData<HomePageType>(
+const { data: home_page, error: homePageError } = await useAsyncData<HomePageType>(
   () => `homepage-${locale.value}`,
   async () =>
     import.meta.server ? await strapi.getHomePage(locale.value) : content.value.home_page,
 )
+
+assertRequiredContent(home_page, homePageError, 'homepage')
 
 const isTextBlock = (block: HomePageBlock): block is BlockTextContent =>
   block.__component === 'blocks.text-content'

@@ -24,7 +24,8 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: 'lts/*'
+          node-version: 24
+          cache: npm
 
       - name: Install dependencies
         run: npm ci
@@ -55,11 +56,12 @@ jobs:
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
           script: |
+            set -euo pipefail
             cd /var/www/furitech/frontend/releases
             TIMESTAMP=$(date +%Y%m%d%H%M%S)
             mkdir $TIMESTAMP
             tar -xzf /home/developer/output.tar.gz -C $TIMESTAMP
 
-            sudo ln -sfn /var/www/furitech/frontend/releases/$TIMESTAMP /var/www/furitech/frontend/current
+            ln -sfn /var/www/furitech/frontend/releases/$TIMESTAMP /var/www/furitech/frontend/current
 
             ls -dt /var/www/furitech/frontend/releases/* 2>/dev/null | tail -n +6 | xargs -r rm -rf

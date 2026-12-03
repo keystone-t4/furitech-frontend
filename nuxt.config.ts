@@ -72,6 +72,9 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       routes: ['/', '/fr', '/es'],
+      // Fail the build instead of silently shipping a page with missing content
+      // when required Strapi data can't be fetched.
+      failOnError: true,
     },
   },
 
