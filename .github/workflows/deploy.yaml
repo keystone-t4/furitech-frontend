@@ -62,6 +62,6 @@ jobs:
             mkdir $TIMESTAMP
             tar -xzf /home/developer/output.tar.gz -C $TIMESTAMP
 
-            sudo ln -sfn /var/www/furitech/frontend/releases/$TIMESTAMP /var/www/furitech/frontend/current
+            ln -sfn /var/www/furitech/frontend/releases/$TIMESTAMP /var/www/furitech/frontend/current
 
             ls -dt /var/www/furitech/frontend/releases/* 2>/dev/null | tail -n +6 | xargs -r rm -rf
