@@ -5,7 +5,7 @@ import path from 'node:path'
 import 'dotenv/config'
 import { extractFooter, extractErrorPage, extractHomePage } from './extractors.js'
 
-const STRAPI_BASE_URL = process.env.STRAPI_URL || 'http://localhost:1337'
+const STRAPI_BASE_URL = process.env.NUXT_STRAPI_URL || 'http://localhost:1337'
 
 const LOCALES = ['en', 'fr', 'es']
 const ROUTES = ['homepage', 'footer', 'error-page']

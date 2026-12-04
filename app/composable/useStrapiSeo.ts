@@ -3,6 +3,9 @@ import type { StrapiSeo } from '#shared/types/strapi-types'
 const DEFAULT_TITLE = 'Furitech'
 const DEFAULT_DESCRIPTION =
   'Global supplier of bitumen, agricultural products, and mineral fertilizers. Reliable logistics and tailored solutions.'
+// Google Search Console domain verification token — tied permanently to furitechsl.com,
+// doesn't vary by environment, so it doesn't need to go through env/CI config.
+const GOOGLE_SITE_VERIFICATION = 'gfpRhKiTiJpTyIzkBH9QpaOE_UnyFYpRGtk7Bkesbvs'
 
 const localeToOg = (locale: string): string => {
   switch (locale) {
@@ -37,8 +40,6 @@ export const useSeo = (seo?: StrapiSeo | null): void => {
       ]
     : []
 
-  const googleSiteVerification = runtimeConfig.public.googleSiteVerification as string
-
   const meta: Record<string, string>[] = [
     { name: 'description', content: metaDescription },
     { property: 'og:title', content: metaTitle },
@@ -53,9 +54,7 @@ export const useSeo = (seo?: StrapiSeo | null): void => {
     { name: 'twitter:image', content: ogImage },
   ]
 
-  if (googleSiteVerification) {
-    meta.push({ name: 'google-site-verification', content: googleSiteVerification })
-  }
+  meta.push({ name: 'google-site-verification', content: GOOGLE_SITE_VERIFICATION })
 
   // Centralize all meta tags so every page can share the same SEO rules.
   useHead({

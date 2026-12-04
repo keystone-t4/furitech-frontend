@@ -59,11 +59,11 @@ export default defineNuxtConfig({
     server: {
       proxy: {
         '/uploads': {
-          target: process.env.STRAPI_URL || '',
+          target: process.env.NUXT_STRAPI_URL || '',
           changeOrigin: true,
         },
         '/api': {
-          target: process.env.STRAPI_URL || '',
+          target: process.env.NUXT_STRAPI_URL || '',
           changeOrigin: true,
         },
       },
@@ -79,12 +79,10 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
-    strapiUrl: process.env.STRAPI_URL || '',
+    strapiUrl: process.env.NUXT_STRAPI_URL || '',
     strapiToken: '',
     public: {
       siteUrl: process.env.NUXT_PUBLIC_SITE_URL,
-      strapiEnabled: Boolean(process.env.STRAPI_URL && process.env.STRAPI_TOKEN),
-      googleSiteVerification: process.env.NUXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
     },
   },
 

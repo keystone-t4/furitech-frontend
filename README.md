@@ -44,7 +44,7 @@ npm run setup:env
 
 Основные переменные окружения:
 
-- `NUXT_PUBLIC_STRAPI_URL` — URL Strapi
+- `NUXT_STRAPI_URL` — URL Strapi
 - `NUXT_PUBLIC_SITE_URL` — URL сайта
 
 ### 3. Запуск в режиме разработки

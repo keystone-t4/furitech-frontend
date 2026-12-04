@@ -32,9 +32,10 @@ jobs:
 
       - name: Generate static site (SSG)
         env:
-          NUXT_PUBLIC_SITE_URL: ${{ secrets.NUXT_PUBLIC_SITE_URL }}
-          STRAPI_URL: ${{ secrets.STRAPI_URL }}
-          NUXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ secrets.NUXT_PUBLIC_GOOGLE_SITE_VERIFICATION }}
+          NUXT_PUBLIC_SITE_URL: ${{ vars.NUXT_PUBLIC_SITE_URL }}
+          # Strapi is only reachable through nginx on the same public domain as the
+          # site itself (no separate CMS host), so CI reuses the same value here.
+          NUXT_STRAPI_URL: ${{ vars.NUXT_PUBLIC_SITE_URL }}
         run: npm run generate
 
       - name: Archive output folder
@@ -46,6 +47,7 @@ jobs:
           host: ${{ secrets.SERVER_IP }}
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
+          fingerprint: ${{ vars.SERVER_FINGERPRINT }}
           source: 'output.tar.gz'
           target: '/home/developer/'
 
@@ -55,6 +57,7 @@ jobs:
           host: ${{ secrets.SERVER_IP }}
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
+          fingerprint: ${{ vars.SERVER_FINGERPRINT }}
           script: |
             set -euo pipefail
             cd /var/www/furitech/frontend/releases
