@@ -48,6 +48,7 @@ jobs:
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
           fingerprint: ${{ vars.SERVER_FINGERPRINT }}
+          debug: true
           source: 'output.tar.gz'
           target: '/home/developer/'
 
@@ -58,6 +59,7 @@ jobs:
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
           fingerprint: ${{ vars.SERVER_FINGERPRINT }}
+          debug: true
           script: |
             set -euo pipefail
             cd /var/www/furitech/frontend/releases
