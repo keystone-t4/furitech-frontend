@@ -1,0 +1,16 @@
+[Unit]
+Description=Furitech Nuxt Frontend
+After=network.target
+
+[Service]
+Type=simple
+User=developer
+WorkingDirectory=/var/www/furitech/frontend/current
+Environment=NODE_ENV=production
+EnvironmentFile=/var/www/furitech/frontend/shared/.env
+ExecStart=/home/developer/.nvm/versions/node/v24.13.0/bin/node /var/www/furitech/frontend/current/.output/server/index.mjs
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
